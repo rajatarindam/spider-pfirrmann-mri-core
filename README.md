@@ -92,6 +92,8 @@ spider-pfirrmann-mri-core/
 │
 ├── mri_core/                                     # MRI-CORE foundation model source package
 │   ├── models/                                   # ViT-B & SAM transformer definitions
+│   ├── pretrained_weights/
+│   │   └── mri_foundation.pth                    # Pretrained MRI-CORE weights (~416 MB; download from GDrive)
 │   └── cfg.py                                    # MRI-CORE argument parser and config utilities
 │
 ├── docs/                                         # Technical documentation and evaluation reports
@@ -123,7 +125,24 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 4.2. Running Model 4 Inference (Single-View 2D)
+### 4.2. Pretrained Backbone & Required Weights Setup
+
+> [!IMPORTANT]
+> **`mri_foundation.pth` (~416 MB) is NOT hosted on GitHub** due to GitHub's 100 MB file size limit (`*.pth` is ignored in `.gitignore`), **but it is strictly required for both inference and continued training** of Model 4 and Model 5.
+> Both `PfirrmannClassifierV2` and `PfirrmannClassifierV5` load `mri_foundation.pth` inside `__init__()` before loading `best_model.pt` or `latest_checkpoint.pt`.
+
+Download `mri_foundation.pth` from the shared Google Drive (from either `Model 4/pretrained_weights/mri_foundation.pth` or `Model 5/pretrained_weights/mri_foundation.pth`) and place it at:
+
+```text
+spider-pfirrmann-mri-core/
+└── mri_core/
+    └── pretrained_weights/
+        └── mri_foundation.pth
+```
+
+*(Likewise, place the trained checkpoints from Google Drive into `outputs/` and the dataset CSV/images into `data/` before running scripts locally or on a fresh server.)*
+
+### 4.3. Running Model 4 Inference (Single-View 2D)
 
 Executes test inference across all 731 slices on the best checkpoint, generating metrics CSVs, all 731 visual montages, 31 core evaluation figures (`r/`), and 10 confidence distribution bar charts (`conf/`):
 
@@ -133,7 +152,7 @@ python evaluation/model_4/inference_model_4.py
 *Outputs are saved to `evaluation/model_4/results/`.*  
 *(For advanced CLI flags like `--checkpoint latest_checkpoint.pt` or `--skip_visuals`, refer to [`README_INFERENCE_MODEL_4.md`](README_INFERENCE_MODEL_4.md)).*
 
-### 4.3. Running Model 5 Inference (Multi-View 3D)
+### 4.4. Running Model 5 Inference (Multi-View 3D)
 
 Executes multi-view test inference across all 149 3D disc volumes on the best checkpoint, generating metrics CSVs, 149 panoramic 5-slice composite montages, 31 core evaluation figures (`r/`), and 10 confidence distribution bar charts (`conf/`):
 

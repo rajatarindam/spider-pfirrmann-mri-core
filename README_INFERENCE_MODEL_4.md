@@ -16,6 +16,7 @@ All paths are standardized for the remote server environment:
 | **Main Project Root** | `/home/arindam/spider-pfirrmann-mri-core` |
 | **Model 4 Training Script** | `/home/arindam/spider-pfirrmann-mri-core/training/train_classifier_v2.py` |
 | **Classifier Architecture** | `/home/arindam/spider-pfirrmann-mri-core/training/models/pfirrmann_classifier_v2.py` |
+| **MRI-CORE Foundation Weights** | `/home/arindam/spider-pfirrmann-mri-core/mri_core/pretrained_weights/mri_foundation.pth` |
 | **Dataset CSV** | `/home/arindam/spider-pfirrmann-mri-core/dataset_OG.csv` *(or `data/new_final/final_data/dataset_OG.csv`)* |
 | **MRI Images Directory** | `/home/arindam/spider-pfirrmann-mri-core/data/new_final/final_data/images` |
 | **Best Model Checkpoint** | `/home/arindam/spider-pfirrmann-mri-core/outputs/model_4/checkpoints/best_model.pt` |
@@ -86,6 +87,11 @@ evaluation/model_4/results/
 ---
 
 ## 3. How to Run Model 4 Inference
+
+> [!IMPORTANT]
+> **Prerequisite — Pretrained Foundation Weights (`mri_foundation.pth`)**:
+> Even when running inference with `best_model.pt` or `latest_checkpoint.pt`, `PfirrmannClassifierV2` requires `mri_foundation.pth` (~416 MB) during model initialization (`sam_model_registry["vit_b"]` and `_load_corrected_positional_embedding`). Because it exceeds GitHub's 100 MB limit, it is hosted on Google Drive at **`Model 4/pretrained_weights/mri_foundation.pth`**. Download and place it at:
+> `/home/arindam/spider-pfirrmann-mri-core/mri_core/pretrained_weights/mri_foundation.pth` (or `mri_core/pretrained_weights/mri_foundation.pth` from repo root).
 
 Activate your virtual environment and run the script from the repository root:
 
